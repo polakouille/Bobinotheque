@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aperçu Bobinothèque</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17232f;--mute:#5b6b7a;--line:#cdd6de;--acc:#0b6e75;--on:#fff;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a21;--card:#1b252e;--ink:#e6edf3;--mute:#9aaab8;--line:#33424f;--acc:#4cc3c9;--on:#06282a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a21;--card:#1b252e;--ink:#e6edf3;--mute:#9aaab8;--line:#33424f;--acc:#4cc3c9;--on:#06282a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1,h2{font-family:'Barlow Semi Condensed',system-ui,sans-serif;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.15rem;margin:22px 0 6px;padding-bottom:4px;border-bottom:3px solid var(--ink)}
+button,input,select,textarea,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px;max-width:100%}
+button,.btn{cursor:pointer;font-weight:500}
+.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row>*{flex:1 1 140px;text-align:center}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:6px}
+.spool{flex:0 0 40px;height:40px;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,var(--card) 0 5px,var(--mute) 5px 7px,var(--c) 8px)}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+small{display:block;color:var(--mute);font-weight:400}
+dialog{width:min(94vw,480px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px}
+dialog::backdrop{background:#0008}
+label{display:block;margin-top:8px;font-size:.9rem;color:var(--mute)}
+label input,label select,label textarea{display:block;width:100%;color:var(--ink);font-size:1rem}
+label input[type=color]{height:42px;padding:3px}
+:root:root{--bg:#eaf6f6;--card:#fff;--ink:#173f47;--mute:#56747b;--line:#cbe3e4;--acc:#0c7c80;--on:#fff;--tint:#d5efee}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bg:#10262b;--card:#19353b;--ink:#e8f5f5;--mute:#9dbec2;--line:#2c5058;--acc:#5fd6cf;--on:#08282a;--tint:#21464c}}
+:root:root[data-theme=dark]{--bg:#10262b;--card:#19353b;--ink:#e8f5f5;--mute:#9dbec2;--line:#2c5058;--acc:#5fd6cf;--on:#08282a;--tint:#21464c}
+body{font-family:Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}
+h1{font-size:2.3rem;text-align:center;color:var(--acc)}
+h2{font-size:1.2rem;border:0}
+button,.btn,input,select,textarea{border:2px solid var(--line);border-radius:14px}
+button,.btn{font-weight:800}
+.p{border-color:var(--acc)}
+#scan,#add,#q{border-radius:999px;padding:12px 18px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+dialog{border-radius:24px}
+#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:16px 0}
+#tabs button{font-size:.85rem;padding:12px 4px;border-radius:20px}
+#tabs button.p{background:var(--tint);color:var(--ink)}
+#tabs svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+.item{margin-top:8px;border-radius:18px}
+.item>svg{flex:0 0 48px;height:48px}
+:root:root{--bg:#f3f4f4;--card:#fff;--ink:#1c1f21;--mute:#646b70;--line:#dcdfe1;--acc:#00ae42;--on:#fff;--tint:#e3f6ea}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bg:#1b1d1f;--card:#27292c;--ink:#f2f3f3;--mute:#a3a9ad;--line:#3b3f43;--acc:#00ae42;--on:#fff;--tint:#173524}}
+:root:root[data-theme=dark]{--bg:#1b1d1f;--card:#27292c;--ink:#f2f3f3;--mute:#a3a9ad;--line:#3b3f43;--acc:#00ae42;--on:#fff;--tint:#173524}
+body,h1,h2{font-family:Inter,Roboto,system-ui,sans-serif}
+h1{font-size:1.6rem;text-align:left;color:var(--ink);border-left:6px solid var(--acc);padding-left:10px}
+h2{font-size:1rem;margin-top:24px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+button,.btn,input,select,textarea,#scan,#add,#q{border:1px solid var(--line);border-radius:8px}
+button,.btn{font-weight:600}
+.p,#scan{border-color:var(--acc)}
+dialog{border-radius:12px;border-top:4px solid var(--acc)}
+.item{border-radius:10px;border-left:4px solid var(--acc)}
+.item.choisi{background:var(--tint)}
+#suppr{color:#d32f2f;border-color:#d32f2f}
+#f .row button::before,#suppr::before{content:'';display:inline-block;width:1.15em;height:1.15em;margin-right:8px;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#f .p{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")}
+#dup{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h11v11H9zM5 15H4V4h11v1'/%3E%3C/svg%3E");color:#1976d2;border:2px solid #1976d2}
+#del,#suppr{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E")}
+#del{color:#fff;background:#d32f2f;border-color:#d32f2f}
+#close{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");color:var(--mute);background:transparent;border-style:dashed}
+#q{width:100%;padding:14px 18px 14px 48px;border-radius:999px;box-shadow:0 4px 14px #0000001a;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ae42' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16l5 5'/%3E%3C/svg%3E") 16px center/22px no-repeat;text-align:left}
+#scan::before,#add::before,#choisir::before,#tous::before{content:'';background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#scan,#add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;border-radius:16px;box-shadow:0 4px 14px #0000001a}
+#scan::before,#add::before{width:30px;height:30px}
+#scan{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M10.5 8v8M14 8v8M17 8v8'/%3E%3C/svg%3E");background:linear-gradient(135deg,#00c24b,#008a34);border:0}
+#add{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");color:#00913a;background:var(--tint);border:2px solid var(--acc)}
+#choisir::before,#tous::before{display:inline-block;width:1.1em;height:1.1em;margin-right:8px;vertical-align:-.2em}
+#choisir{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3 8-8M20 12v8H4V4h11'/%3E%3C/svg%3E")}
+#tous{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13l5 5L18 7M12 17l1 1L23 7'/%3E%3C/svg%3E")}
+#choisir,#tous,#suppr{border-radius:999px;flex:0 1 auto;font-size:.9rem;padding:8px 14px}
+header{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 16px}
+header h1{border:0;padding:0;font-size:2rem;font-weight:800;letter-spacing:-.02em}
+header small{font-size:.85rem}
+.filtres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.filtres select{width:100%;border-radius:999px;padding:8px;font-size:.9rem}
+.ligne{display:flex;gap:6px;align-items:stretch;margin-top:8px}
+.ligne .item{flex:1;min-width:0;margin:0}
+.qte{display:flex;align-items:center;gap:4px}
+.qte button{width:40px;height:40px;padding:0;font-size:1.3rem}
+.qte b{min-width:1.6em;text-align:center}
+[hidden]{display:none!important}
+#msg{color:var(--mute);margin:8px 0}
+</style></head><body>
+<main>
+<header><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2a2e31"/><circle cx="24" cy="24" r="17" fill="#00ae42"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle cx="24" cy="24" r="8" fill="#2a2e31"/><circle cx="24" cy="24" r="3.5" fill="#fff"/><path d="M41 24q6 12-6 20" fill="none" stroke="#00ae42" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Bobinothèque</h1><small>Mon stock de filament</small></div></header>
+<p style="text-align:center;margin:0">Démo : rien n’est enregistré.</p>
+<div class="row"><input id="q" type="search" placeholder="Rechercher une bobine" aria-label="Rechercher"></div>
+<div class="filtres"><select id="fm" aria-label="Matière"></select><select id="fb" aria-label="Marque"></select><select id="fc" aria-label="Couleur"></select></div>
+<div class="row"><button class="p" id="scan">Scanner</button><button id="add">Ajouter</button></div>
+<div class="row"><button id="choisir">Sélectionner</button><button id="tous" hidden>Tout sélectionner</button><button id="suppr" hidden>Supprimer</button></div>
+<p id="msg">Chargement…</p>
+<div id="list"></div>
+<div class="row"><button id="export">Sauvegarder</button><label class="btn">Restaurer<input id="fichier" type="file" accept=".json,.php" hidden></label></div>
+<div class="row"><button id="valider" class="p" hidden></button></div>
+</main>
+
+<dialog id="login"><form id="lf"><h2>Connexion</h2><label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label><p id="lmsg"></p><div class="row"><button class="p">Entrer</button></div></form></dialog>
+
+<dialog id="sd">
+<h2>Scanner</h2>
+<div id="reader"></div><div id="tmp" hidden></div>
+<p id="smsg">Visez le code-barres avec la caméra.</p>
+<div class="row"><label class="btn">Prendre une photo<input id="photo" type="file" accept="image/*" capture="environment" hidden></label></div>
+<label>Ou tapez le code (douchette USB possible)<input id="manual" inputmode="numeric"></label>
+<div class="row"><button id="ok" class="p">Valider le code</button><button id="sclose">Fermer</button></div>
+</dialog>
+
+<dialog id="ed"><form id="f">
+<h2 id="et"></h2>
+<input type="hidden" name="type" value="filament">
+<label>Nom<input name="name" required></label>
+<label>Marque<input name="brand" list="brands" placeholder="Choisir ou saisir"></label>
+<label>Quantité (bobines identiques)<input name="qty" type="number" min="1" step="1" inputmode="numeric" required></label>
+<div class="fil">
+<label>Matière<input name="material" list="mats"></label>
+<label>Couleur<input name="color" type="color"></label>
+</div>
+<label>Lieu de rangement<input name="place" list="places" placeholder="Étagère A, bac 2…"></label>
+<label>Code-barres<input name="code"></label>
+<label>Notes<textarea name="notes" rows="2"></textarea></label>
+<div class="row"><button class="p">Enregistrer</button><button type="button" id="dup">Dupliquer</button><button type="button" id="del">Supprimer</button><button type="button" id="close">Fermer</button></div>
+</form></dialog>
+<datalist id="places"></datalist>
+<datalist id="brands"></datalist>
+<datalist id="mats"><option>PLA<option>PETG<option>ABS<option>ASA<option>TPU<option>PA<option>PC</datalist>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), f=$('f'), F=f.elements;
+const MARQUES=['Amazon Basics','Anycubic','Arianeplast','Bambu Lab','colorFabb','Creality','Dailyfil','Devil Design','Elegoo','Eryone','eSUN','Extrudr','Fiberlogy','Fillamentum','FilamentPM','Flashforge','FormFutura','Francofil','Geeetech','Hatchbox','Jayo','Kimya','Nanovia','Overture','Polymaker','Prusament','Qidi','R3D','Rosa3D','Spectrum','Sunlu','Tinmorry'];
+const tab='filament';
+let items={}, cur=null, ready=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+// Suppression de plusieurs bobines
+let sel=null, visibles=[], aConfirmer=false, occupe=false;
+function barre(){
+  $('choisir').textContent=sel?'Annuler':'Sélectionner';
+  $('tous').hidden=$('suppr').hidden=!sel;
+  if(!sel) return;
+  for(const id of sel) if(!items[id]) sel.delete(id);
+  $('suppr').disabled=!sel.size||occupe;
+  $('suppr').textContent=aConfirmer?`Confirmer : supprimer ${sel.size}`:`Supprimer (${sel.size})`;
+}
+$('choisir').onclick=()=>{if(occupe) return; sel=sel?null:new Set(); aConfirmer=false; render()};
+$('tous').onclick=()=>{visibles.forEach(id=>sel.add(id)); aConfirmer=false; render()};
+$('suppr').onclick=async()=>{
+  if(!aConfirmer){aConfirmer=true; barre(); return}
+  occupe=true; barre();
+  let ok=true;
+  for(const id of [...sel]){ ok=await save(id,null); if(!ok) break; }
+  occupe=false; aConfirmer=false;
+  if(ok){sel=null; render()} else barre();
+};
+
+const nb=i=>Math.max(1,parseInt(i.qty,10)||1);
+const total=l=>l.reduce((n,e)=>n+nb(e[1]),0);
+
+// Famille de couleur d'après le code #rrggbb
+function famille(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex)) return '';
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255), M=Math.max(r,g,b), m=Math.min(r,g,b), d=M-m, l=(M+m)/2;
+  if(l<.15) return 'Noir';
+  if(l>.88) return 'Blanc';
+  if(d<.12) return 'Gris';
+  const h=(60*(M===r?(g-b)/d:M===g?(b-r)/d+2:(r-g)/d+4)+360)%360;
+  if(h>=15&&h<45&&l<.4) return 'Marron';
+  return h<15||h>=345?'Rouge':h<45?'Orange':h<70?'Jaune':h<170?'Vert':h<255?'Bleu':h<300?'Violet':'Rose';
+}
+const FILTRES={fm:['Matière',i=>(i.material||'').trim().toUpperCase()],fb:['Marque',i=>(i.brand||'').trim()],fc:['Couleur',i=>famille(i.color)]};
+function filtrer(liste){
+  for(const [id,[titre,val]] of Object.entries(FILTRES)){
+    const s=$(id), choix=s.value, v=[...new Set(liste.map(e=>val(e[1])).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+    s.replaceChildren(new Option(titre,''),...v.map(x=>new Option(x,x)));
+    s.value=v.includes(choix)?choix:'';
+  }
+  return liste.filter(([,i])=>Object.entries(FILTRES).every(([id,[,val]])=>!$(id).value||val(i)===$(id).value));
+}
+for(const id in FILTRES) $(id).onchange=()=>render();
+
+// Sauvegarde et restauration
+let aRestaurer=null;
+$('export').onclick=()=>{$('msg').textContent='Démo : le téléchargement fonctionne sur la version hébergée.'};
+$('fichier').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  try{
+    const d=JSON.parse((await file.text()).replace(/^<\?php[^\n]*\n/,''));
+    aRestaurer=Object.entries(d).filter(([id,i])=>/^[a-z0-9]{5,30}$/i.test(id)&&i&&typeof i.name==='string');
+    if(!aRestaurer.length) throw 0;
+    $('valider').hidden=false; $('valider').textContent=`Confirmer : restaurer ${aRestaurer.length} fiche(s)`;
+  }catch(err){$('valider').hidden=true; $('msg').textContent='Ce fichier n’est pas une sauvegarde valide.'}
+};
+$('valider').onclick=async()=>{
+  if(!ready) return;
+  $('valider').disabled=true;
+  let n=0;
+  for(const [id,i] of aRestaurer){ if(!await save(id,i)) break; n++; }
+  $('valider').disabled=false; $('valider').hidden=true;
+  if(n===aRestaurer.length) $('msg').textContent=n+' fiche(s) restaurée(s).';
+};
+
+function render(){
+  const q=$('q').value.trim().toLowerCase(), all=Object.entries(items);
+  const mine=all.filter(([,i])=>i.type===tab);
+  $('brands').innerHTML=[...new Set([...MARQUES,...mine.map(([,i])=>i.brand).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'fr')).map(m=>`<option value="${esc(m)}">`).join('');
+  const shown=filtrer(mine).filter(([,i])=>[i.name,i.brand,i.material,i.place,i.code,i.notes].join(' ').toLowerCase().includes(q));
+  const g={};
+  for(const e of shown) (g[e[1].place||'Sans emplacement']??=[]).push(e);
+  visibles=shown.map(([id])=>id);
+  $('list').innerHTML=Object.keys(g).sort((a,b)=>a.localeCompare(b,'fr')).map(p=>`<h2>${esc(p)} (${total(g[p])})</h2>`+g[p].sort((a,b)=>a[1].name.localeCompare(b[1].name,'fr')).map(([id,i])=>{
+    const fil=i.type==='filament';
+    const c=/^#[0-9a-f]{6}$/i.test(i.color)?i.color:'#888888';
+    const info=[i.brand,fil&&i.material].filter(Boolean).join(', ');
+    return `<div class="ligne"><button class="item${sel&&sel.has(id)?' choisi':''}" data-id="${esc(id)}" ${sel?`aria-pressed="${sel.has(id)}"`:''}>${sel?`<b>${sel.has(id)?'☑':'☐'}</b>`:''}${fil?`<span class="spool" style="--c:${c}"></span>`:''}<div>${esc(i.name)}<small>${esc(info)}</small></div></button>${sel?'':`<span class="qte"><button data-q="${esc(id)}" data-d="-1" aria-label="Retirer une bobine" ${nb(i)<2?'disabled':''}>−</button><b>${nb(i)}</b><button data-q="${esc(id)}" data-d="1" aria-label="Ajouter une bobine">+</button></span>`}</div>`}).join('')).join('');
+  $('places').innerHTML=[...new Set(all.map(([,i])=>i.place).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('');
+  if(ready) $('msg').textContent=!mine.length?'Rien ici pour l’instant : scannez ou ajoutez une bobine.':shown.length?total(shown)+' bobine(s)':'Aucun résultat.';
+  barre();
+}
+
+// Démo : données d'exemple gardées en mémoire, sans serveur
+const b=(name,brand,material,color,grams,place)=>({type:'filament',name,brand,material,color,grams,place,code:'',notes:''});
+const demo={exemple1:b('PLA Noir','Bambu Lab','PLA','#111111','850','Étagère A'),exemple2:b('PLA Rouge','eSUN','PLA','#d32f2f','1000','Étagère A'),exemple3:b('PETG Bleu','Prusament','PETG','#1e66d0','420','Bac 2'),exemple4:b('TPU Vert','Sunlu','TPU','#2e9e4f','610','Bac 2')};
+async function api(body){ if(body){ if(body.data) demo[body.id]=body.data; else delete demo[body.id]; } return {...demo}; }
+async function load(){
+  try{ items=await api(); ready=true; if($('login').open) $('login').close(); try{localStorage.setItem('mdp',mdp)}catch(e){} render(); }
+  catch(e){ $('msg').textContent=$('lmsg').textContent=e.message||'Connexion impossible.'; }
+}
+async function save(id,data){
+  try{ items=await api({id,data}); render(); return true; }
+  catch(e){ alertMsg('Échec de l’enregistrement : '+e.message); return false; }
+}
+function alertMsg(t){ $('msg').textContent=t; if($('ed').open) $('et').textContent=t; }
+
+function edit(id,preset){
+  if(!ready) return;
+  cur=id;
+  const i=id?items[id]:(preset||{});
+  f.reset();
+  for(const k of ['type','name','brand','material','color','place','code','notes','qty'])
+    F[k].value=i[k]??({type:tab,color:'#888888',qty:'1'}[k]||'');
+  $('et').textContent=id?'Modifier':'Nouvelle bobine';
+  $('dup').hidden=$('del').hidden=!id;
+  $('del').textContent='Supprimer';
+  kind(); $('ed').showModal();
+}
+const kind=()=>f.querySelector('.fil').hidden=F.type.value!=='filament';
+F.type.onchange=kind;
+const values=()=>Object.fromEntries(new FormData(f));
+f.onsubmit=async e=>{e.preventDefault(); const v=values(); if(await save(cur||newId(),v)){$('ed').close(); render()}};
+$('dup').onclick=()=>{const v=values(); $('ed').close(); edit(null,v)};
+$('del').onclick=async()=>{
+  if($('del').textContent==='Supprimer'){$('del').textContent='Confirmer la suppression';return}
+  if(await save(cur,null)) $('ed').close();
+};
+$('close').onclick=()=>$('ed').close();
+$('add').onclick=()=>edit(null);
+const enCours=new Set();
+$('list').onclick=async e=>{
+  const p=e.target.closest('[data-q]');
+  if(p){ const id=p.dataset.q; if(enCours.has(id)||!ready) return; enCours.add(id); await save(id,{...items[id],qty:String(Math.max(1,nb(items[id])+Number(p.dataset.d)))}); enCours.delete(id); return }
+  const b=e.target.closest('[data-id]'); if(!b||occupe) return; const id=b.dataset.id; if(!sel) return edit(id); sel.has(id)?sel.delete(id):sel.add(id); aConfirmer=false; render()};
+$('q').oninput=render;
+
+let cam=null, running=false;
+async function stopCam(){ if(running){running=false; try{await cam.stop()}catch(e){}} }
+const COULEURS={'noir|black':'#111111','blanc|white':'#f5f5f5','gris|gr[ae]y':'#888888','rouge|red':'#d32f2f','bleu|blue':'#1e66d0','vert|green':'#2e9e4f','jaune|yellow':'#f5d000','orange':'#f57c00','violet|purple':'#7b3fb5','rose|pink':'#e85a9b','marron|brown':'#7a4a28','argent|silver':'#b8bec6','dor[eé]|gold':'#c9a227'};
+// Repère matière et couleur dans un texte (nom du produit ou QR code)
+function deviner(t){
+  const r={}, marque=MARQUES.find(x=>t.toLowerCase().includes(x.toLowerCase())), m=t.match(/\b(PLA|PETG|ABS|ASA|TPU|PA|PC)\b/i);
+  if(marque) r.brand=marque;
+  if(m) r.material=m[1].toUpperCase();
+  for(const [mots,hex] of Object.entries(COULEURS)) if(new RegExp('(^|[^a-zé])('+mots+')($|[^a-zé])','i').test(t)){r.color=hex;break}
+  return r;
+}
+function remplir(v){ for(const [k,x] of Object.entries(v)) if(x) F[k].value=x; kind(); }
+async function completer(code){
+  if(/^\d{8,14}$/.test(code)){ $('et').textContent='Démo : pas de recherche en ligne'; return }
+  {
+    const d=deviner(code);
+    if(d.material||d.brand){ remplir({...d,name:code.startsWith('http')?'':code.slice(0,80)}); }
+    return;
+  }
+  const titre=$('et'); titre.textContent='Recherche du produit…';
+  try{
+    const r=await fetch('api.php?code='+code,{headers:{'X-Password':encodeURIComponent(mdp)}});
+    const p=(await r.json()).produit;
+    // La fiche a pu être fermée, ou déjà remplie à la main, pendant la recherche
+    if(!$('ed').open||cur||F.code.value!==code) return;
+    if(!p){titre.textContent='Produit inconnu : remplissez la fiche';return}
+    if(F.name.value) {titre.textContent='Nouvelle bobine';return}
+    const d=deviner(p.name);
+    Object.assign(p,d);
+    remplir(p); titre.textContent='Fiche préremplie : vérifiez';
+  }catch(e){titre.textContent='Recherche impossible : remplissez la fiche'}
+}
+function found(code){
+  if(!$('sd').open) return;
+  code=code.trim(); if(!code) return;
+  $('sd').close();
+  const same=Object.values(items).filter(i=>i.code===code&&i.type==='filament');
+  if(!same.length){ edit(null,{code}); return completer(code); }
+  edit(null,{...same[same.length-1],place:'',qty:'1'});
+  $('et').textContent=`Code connu (${same.reduce((n,i)=>n+nb(i),0)} en stock) : ajouter un exemplaire`;
+}
+$('scan').onclick=async()=>{
+  if(!ready) return;
+  $('manual').value=''; $('sd').showModal();
+  if(!window.Html5Qrcode){$('smsg').textContent='Lecteur non chargé : tapez le code.';return}
+  cam??=new Html5Qrcode('reader');
+  $('smsg').textContent='Visez le code-barres avec la caméra.';
+  try{
+    await cam.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:130}},found);
+    running=true; if(!$('sd').open) stopCam();
+  }catch(e){$('smsg').textContent='Caméra en direct indisponible ici : prenez une photo ou tapez le code.'}
+};
+$('photo').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value='';
+  if(!file||!window.Html5Qrcode) return;
+  await stopCam();
+  try{found(await new Html5Qrcode('tmp').scanFile(file,false))}
+  catch(err){$('smsg').textContent='Code illisible : reprenez la photo de plus près, bien éclairée.'}
+};
+$('ok').onclick=()=>found($('manual').value);
+$('manual').onkeydown=e=>{if(e.key==='Enter') found($('manual').value)};
+$('sclose').onclick=()=>$('sd').close();
+$('sd').addEventListener('close',stopCam);
+
+let mdp='';
+try{mdp=localStorage.getItem('mdp')||''}catch(e){}
+$('login').oncancel=e=>e.preventDefault();
+$('lf').onsubmit=e=>{e.preventDefault(); mdp=$('pw').value; $('lmsg').textContent='Connexion…'; load()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready) load()});
+load();
+</script>
+</body></html>
